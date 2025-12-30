@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Detail // CryptoSphere</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a12;
+            --bg-secondary: #0d0d18;
+            --bg-tertiary: #141420;
+            --bg-card: linear-gradient(135deg, #0d0d18 0%, #1a1a2e 100%);
+            --neon-primary: #00f0ff;
+            --neon-secondary: #ff00aa;
+            --neon-accent: #00ff9d;
+            --neon-warning: #f0ff00;
+            --neon-danger: #ff0055;
+            --text-primary: #e0e0ff;
+            --text-secondary: #6a6a8a;
+        }
+
+        [data-theme="matrix"] {
+            --bg-primary: #000a00; --bg-secondary: #001200; --bg-tertiary: #002200;
+            --neon-primary: #00ff00; --neon-secondary: #33ff33; --neon-accent: #66ff66;
+            --text-primary: #00ff00; --text-secondary: #009900;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+        @keyframes neonPulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.3); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .scanlines {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.02) 2px, rgba(0, 240, 255, 0.02) 4px);
+            pointer-events: none; z-index: 9992;
+        }
+
+        .scanlines::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, transparent, var(--neon-primary), transparent);
+            opacity: 0.5; animation: scanline 6s linear infinite;
+        }
+
+        .cyber-grid {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px; pointer-events: none; z-index: -1;
+        }
+
+        /* HEADER */
+        .header {
+            padding: 20px 40px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-bottom: 1px solid var(--neon-primary);
+            box-shadow: 0 2px 30px rgba(0,240,255,0.2);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+
+        .logo-text h1 {
+            font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--neon-primary), var(--neon-secondary), var(--neon-primary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text span {
+            font-family: 'Share Tech Mono', monospace; font-size: 0.65rem;
+            color: var(--neon-primary); letter-spacing: 2px;
+        }
+
+        .back-btn {
+            font-family: 'Orbitron', monospace; padding: 10px 20px; font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--neon-primary);
+            background: linear-gradient(135deg, rgba(0,240,255,0.1) 0%, transparent 100%);
+            color: var(--neon-primary); cursor: pointer; transition: all 0.3s;
+            text-decoration: none; display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: var(--neon-primary); color: var(--bg-primary);
+            box-shadow: 0 0 25px var(--neon-primary); transform: translateY(-2px);
+        }
+
+        /* CONTAINER */
+        .container { max-width: 1400px; margin: 0 auto; padding: 40px 20px; }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--bg-card); border: 1px solid rgba(0,240,255,0.3); padding: 40px;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            margin-bottom: 30px; animation: fadeIn 0.5s ease; position: relative;
+        }
+
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--neon-primary), var(--neon-secondary), var(--neon-primary));
+        }
+
+        .hero-content {
+            display: flex; align-items: center; gap: 30px; flex-wrap: wrap;
+        }
+
+        .crypto-icon {
+            width: 80px; height: 80px; animation: float 3s ease-in-out infinite;
+        }
+
+        .crypto-info h1 {
+            font-family: 'Orbitron', monospace; font-size: 2.5rem; font-weight: 900;
+            color: var(--neon-primary); text-shadow: 0 0 20px var(--neon-primary); margin-bottom: 10px;
+        }
+
+        .crypto-symbol {
+            font-family: 'Share Tech Mono', monospace; font-size: 1rem;
+            color: var(--text-secondary); letter-spacing: 2px;
+        }
+
+        .price-section {
+            margin-left: auto; text-align: right;
+        }
+
+        .current-price {
+            font-family: 'Orbitron', monospace; font-size: 3rem; font-weight: 900;
+            color: var(--neon-accent); text-shadow: 0 0 20px var(--neon-accent);
+        }
+
+        .price-change {
+            font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 600; margin-top: 10px;
+        }
+
+        .price-change.positive { color: var(--neon-accent); }
+        .price-change.negative { color: var(--neon-danger); }
+
+        /* METRICS GRID */
+        .metrics-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px; margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: var(--bg-card); border: 1px solid rgba(0,240,255,0.2); padding: 25px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.3s; animation: slideInUp 0.5s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--neon-primary); box-shadow: 0 0 25px rgba(0,240,255,0.25);
+        }
+
+        .metric-label {
+            font-family: 'Share Tech Mono', monospace; font-size: 0.7rem;
+            color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-family: 'Orbitron', monospace; font-size: 1.3rem; font-weight: 700;
+            color: var(--neon-primary); text-shadow: 0 0 15px var(--neon-primary);
+        }
+
+        .metric-value.accent { color: var(--neon-accent); text-shadow: 0 0 15px var(--neon-accent); }
+        .metric-value.danger { color: var(--neon-danger); text-shadow: 0 0 15px var(--neon-danger); }
+
+        /* INFO SECTION */
+        .info-section {
+            background: var(--bg-card); border: 1px solid rgba(0,240,255,0.3); padding: 30px;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            margin-bottom: 30px; animation: slideInUp 0.6s ease;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace; font-size: 1.2rem; font-weight: 700;
+            letter-spacing: 2px; margin-bottom: 20px; color: var(--neon-primary);
+            text-shadow: 0 0 15px var(--neon-primary);
+        }
+
+        .section-title::before { content: '//'; margin-right: 10px; color: var(--neon-secondary); }
+
+        .info-text {
+            font-family: 'Rajdhani', sans-serif; font-size: 1rem; line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;
+        }
+
+        .info-item {
+            padding: 15px; background: rgba(0,240,255,0.05);
+            border-left: 3px solid var(--neon-primary);
+        }
+
+        .info-item-label {
+            font-family: 'Share Tech Mono', monospace; font-size: 0.75rem;
+            color: var(--neon-secondary); margin-bottom: 5px; letter-spacing: 1px;
+        }
+
+        .info-item-value {
+            font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; color: var(--text-primary);
+        }
+
+        /* ACTION BUTTONS */
+        .action-section {
+            display: flex; gap: 15px; flex-wrap: wrap; margin: 30px 0;
+        }
+
+        .action-btn {
+            font-family: 'Orbitron', monospace; padding: 15px 30px; font-size: 0.85rem;
+            font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            border: 1px solid; cursor: pointer; transition: all 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        .btn-buy {
+            border-color: var(--neon-accent); background: linear-gradient(135deg, rgba(0,255,157,0.1) 0%, transparent 100%);
+            color: var(--neon-accent);
+        }
+
+        .btn-buy:hover {
+            background: var(--neon-accent); color: var(--bg-primary);
+            box-shadow: 0 0 30px var(--neon-accent);
+        }
+
+        .btn-sell {
+            border-color: var(--neon-danger); background: linear-gradient(135deg, rgba(255,0,85,0.1) 0%, transparent 100%);
+            color: var(--neon-danger);
+        }
+
+        .btn-sell:hover {
+            background: var(--neon-danger); color: var(--bg-primary);
+            box-shadow: 0 0 30px var(--neon-danger);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content { flex-direction: column; text-align: center; }
+            .price-section { margin-left: 0; text-align: center; }
+            .current-price { font-size: 2rem; }
+            .crypto-info h1 { font-size: 2rem; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="cyber-grid"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-text">
+                    <h1>CRYPTOSPHERE</h1>
+                    <span>// NEURAL v2.0</span>
+                </div>
+            </div>
+            <a href="./index.html" class="back-btn">◀ BACK TO DASHBOARD</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <div class="hero-content">
+                <img src="./image-nan/Premium Vector _ Bitcoin_ Golden cryptocurrency coin. Electronics finance money symbol_" alt="Bitcoin" class="crypto-icon">
+                <div class="crypto-info">
+                    <h1>BITCOIN</h1>
+                    <p class="crypto-symbol">BTC // LAYER-1</p>
+                </div>
+                <div class="price-section">
+                    <div class="current-price">$85,771.96</div>
+                    <div class="price-change positive">▲ +0.59% (1D)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- METRICS GRID -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">// MARKET CAP</div>
+                <div class="metric-value">$1.7T</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// VOLUME (24H)</div>
+                <div class="metric-value">$25.3B</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// FDV</div>
+                <div class="metric-value">$1.8T</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// VOL/MKT CAP</div>
+                <div class="metric-value">1.48%</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// TOTAL SUPPLY</div>
+                <div class="metric-value accent">19.33M BTC</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// MAX SUPPLY</div>
+                <div class="metric-value accent">21M BTC</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// CIRC. SUPPLY</div>
+                <div class="metric-value accent">19.33M BTC</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">// ALL-TIME HIGH</div>
+                <div class="metric-value danger">$98,765</div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-section">
+            <button class="action-btn btn-buy">◈ BUY BITCOIN</button>
+            <button class="action-btn btn-sell">◈ SELL BITCOIN</button>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <div class="info-section">
+            <h2 class="section-title">TODAY'S BTC TLDR</h2>
+            <p class="info-text">
+                BlackRock's inclusion of a Bitcoin spot ETF in its $150 billion portfolio underscores the growing trend of institutional adoption.
+                Bitcoin continues to demonstrate resilience in the face of market volatility, with strong on-chain metrics suggesting sustained long-term holder confidence.
+            </p>
+            <p class="info-text" style="margin-top: 15px;">
+                Bitcoin is a decentralized digital currency that operates without a central authority or banks. It uses peer-to-peer technology
+                to facilitate instant payments. The Bitcoin network is secured by miners who validate transactions and maintain the blockchain ledger.
+            </p>
+        </div>
+
+        <!-- MARKET INSIGHTS -->
+        <div class="info-section">
+            <h2 class="section-title">MARKET INSIGHTS</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-item-label">// CURRENT PRICE (INR)</div>
+                    <div class="info-item-value">As of now, 1 Bitcoin (BTC) is equal to approximately ₹7,668,126.00 INR</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">// RECENT NEWS</div>
+                    <div class="info-item-value">Bitcoin has recently experienced significant volatility, with its price currently around $85,771.
+                    This movement is attributed to various factors, including global economic trends and regulatory developments.</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">// PREDICTIONS</div>
+                    <div class="info-item-value">Experts have varying opinions on Bitcoin's future. Some analysts believe it could recover and reach new highs
+                    beyond $100K, while others suggest consolidation around current levels before the next major move.</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-label">// NETWORK STATUS</div>
+                    <div class="info-item-value">Hash rate: 550 EH/s | Difficulty: 72.00T | Mempool: ~150,000 transactions |
+                    Average fees: $2.50 per transaction</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHART PLACEHOLDER -->
+        <div class="info-section">
+            <h2 class="section-title">PRICE CHART</h2>
+            <div style="text-align:center; padding: 60px 20px; background: rgba(0,240,255,0.05); border: 1px dashed var(--neon-primary);">
+                <p style="font-family: 'Orbitron', monospace; color: var(--neon-primary); font-size: 1.2rem; letter-spacing: 2px;">
+                    ◈ LIVE CHART INTEGRATION
+                </p>
+                <p style="font-family: 'Share Tech Mono', monospace; color: var(--text-secondary); font-size: 0.85rem; margin-top: 10px;">
+                    Connect to TradingView or CoinGecko API for real-time charts
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Random price fluctuations simulation
+        setInterval(() => {
+            const priceEl = document.querySelector('.current-price');
+            if (priceEl) {
+                const currentPrice = parseFloat(priceEl.textContent.replace('$', '').replace(',', ''));
+                const change = (Math.random() - 0.5) * 100;
+                const newPrice = currentPrice + change;
+                priceEl.textContent = '$' + newPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
